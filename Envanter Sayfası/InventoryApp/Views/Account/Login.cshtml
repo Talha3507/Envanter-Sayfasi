@@ -1,0 +1,12 @@
+<h2>Giriş Yap</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+<form method="post">
+    <input name="username" placeholder="Kullanıcı Adı" required />
+    <input type="password" name="password" placeholder="Şifre" required />
+    <button>Giriş</button>
+</form>

@@ -1,0 +1,54 @@
+@model IEnumerable<InventoryApp.Models.Personnel>
+
+@{
+    ViewData["Title"] = "Personeller";
+}
+
+<h2>Personeller</h2>
+
+<hr />
+
+<!-- 🔹 PERSONEL EKLE -->
+<form asp-action="Create" method="post">
+    <div>
+        <label>Ad Soyad</label>
+        <input type="text" name="FullName" required />
+    </div>
+
+    <div>
+        <label>Departman</label>
+        <input type="text" name="Department" />
+    </div>
+
+    <button type="submit">Ekle</button>
+</form>
+
+<hr />
+
+<!-- 🔹 PERSONEL LİSTESİ -->
+@if (Model == null || !Model.Any())
+{
+    <p>Henüz personel eklenmedi.</p>
+}
+else
+{
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>Departman</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.FullName</td>
+                    <td>@p.Department</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

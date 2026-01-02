@@ -1,0 +1,54 @@
+@using System.Linq
+@model List<InventoryApp.Models.Product>
+
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Ürün Adı</label>
+        <input type="text" name="Name" required />
+    </div>
+
+    <div>
+        <label>Stok</label>
+        <input type="number" name="Stock" required />
+    </div>
+
+    <div>
+        <label>Kategori</label>
+        <select name="CategoryId" required>
+            <option value="">Kategori Seç</option>
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit">Kaydet</button>
+</form>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Henüz Ürün eklenmedi.</p>
+}
+else
+{
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Ürün Adı</th>
+                <th>Stok</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.Stock</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

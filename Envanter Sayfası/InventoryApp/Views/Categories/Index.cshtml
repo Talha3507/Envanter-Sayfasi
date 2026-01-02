@@ -1,0 +1,40 @@
+@model IEnumerable<InventoryApp.Models.Category>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<h2>Kategoriler</h2>
+
+<hr />
+
+<!-- 🔹 KATEGORİ EKLEME FORMU -->
+<form asp-action="Create" method="post">
+    <div>
+        <label>Yeni Kategori Adı</label>
+        <input type="text" name="Name" required />
+    </div>
+    <br />
+    <button type="submit">Ekle</button>
+</form>
+
+<hr />
+
+<!-- 🔹 KATEGORİ LİSTESİ -->
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Kategori Adı</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
